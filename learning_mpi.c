@@ -27,13 +27,13 @@ int main(int argc, char *argv[]) {
         }
         mpz_t temp;
         mpz_init(temp);
-        MPI_Status  status;
+         MPI_Status status;
         int len;
         for (int i = 1; i < size; i++)
         {
-        MPI_Irecv(&len,1,MPI_INT,i,0,MPI_COMM_WORLD,&status);
+        MPI_Recv(&len,1,MPI_INT,i,0,MPI_COMM_WORLD,& status);
             char *str = malloc(len);
-        MPI_Irecv(str,len,MPI_CHAR,i,1,MPI_COMM_WORLD,&status);
+        MPI_Recv(str,len,MPI_CHAR,i,1,MPI_COMM_WORLD,& status);
         printf("fuck");
         mpz_set_str(temp,str,10);
         mpz_mul(fact,fact,temp);
@@ -60,8 +60,8 @@ int main(int argc, char *argv[]) {
         }
         char *str = mpz_get_str(NULL, 10, fact);
         int len=strlen(str)+1;
-        //MPI_Send(&len, 1, MPI_INT, 0, 0, MPI_COMM_WORLD);
-        //MPI_Send(str,len,MPI_CHAR,0,1,MPI_COMM_WORLD);
+        MPI_Send(&len, 1, MPI_INT, 0, 0, MPI_COMM_WORLD);
+        MPI_Send(str,len,MPI_CHAR,0,1,MPI_COMM_WORLD);
         free(str);
         mpz_clear(fact);
     }
